@@ -32,16 +32,27 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
   
-    baseURL: process.env.BASE_URL || 'https://opensource-demo.orangehrmlive.com',
+    baseURL: process.env.BASE_URL || 'https://opensource-demo.orangehrmlive.com',   
   },
-
-
-  /* Configure projects for major browsers */
   projects: [
+    // 🔹 Setup Project (Login)
+    {
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
+    },
+
+    // 🔹 Main Test Project
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'storage/auth.json', // 👈 reuse login
+      },
+      dependencies: ['setup'], // 👈 run login first
     },
+  ],
+});
+  
 
     // {
     //   name: 'firefox',
@@ -72,12 +83,12 @@ export default defineConfig({
     //   name: 'Google Chrome',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
-  ],
+  //],
 
   /* Run your local dev server before starting the tests */
   // webServer: {
   //   command: 'npm run start',
   //   url: 'http://localhost:3000',
   //   reuseExistingServer: !process.env.CI,
-  // },
-});
+//   },
+// });
