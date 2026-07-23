@@ -1,4 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv'
+import { on } from 'cluster';
 import process from 'process';
 
 /**
@@ -8,6 +10,13 @@ import process from 'process';
 // import dotenv from 'dotenv';
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
+
+dotenv.config({
+  path: process.env.ENV_NAME 
+    ? `./env-files/.env.${process.env.ENV_NAME}` 
+    : './env-files/.env.demo'
+});
+
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -23,16 +32,18 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [['html',{open:'always'}]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
-  
-    baseURL: process.env.BASE_URL || 'https://opensource-demo.orangehrmlive.com',   
+    trace: 'retain-on-failure',
+    video:'retain-on-failure',
+    headless: false,
+    baseURL: process.env.BASE_URL || 'https://opensource-demo.orangehrmlive.com', 
+    screenshot:'on'  
   },
   projects: [
     // 🔹 Setup Project (Login)
@@ -46,9 +57,9 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: 'storage/auth.json', // 👈 reuse login
-      },
-      dependencies: ['setup'], // 👈 run login first
+      //   //storageState: 'storage/auth.json', // 👈 reuse login
+    },
+      // dependencies: ['setup'], // 👈 run login first
     },
   ],
 });
