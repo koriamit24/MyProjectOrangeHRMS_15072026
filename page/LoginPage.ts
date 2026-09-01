@@ -9,16 +9,15 @@ export class Loginpage {
 
     constructor(page: Page) {
         this.page = page;
-
-        this.UsernameInput = page.getByRole('textbox', { name: 'Username' });
-        this.PasswordInput = page.getByRole('textbox', { name: 'Password' });
-        this.Loginbutton = page.getByRole('button', { name: /login/i })
+        this.UsernameInput = page.getByRole('textbox', { name: 'username' });
+        this.PasswordInput = page.getByRole('textbox', { name: 'password' });
+        this.Loginbutton = page.getByRole('button', { name:' Login '})
     }
     /**
      * To open the URL to the Browser
      */
-    async gotoOrangeHrms() {
-        await this.page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
+    async gotoOrangeHrms(URL: string) {
+        await this.page.goto(URL);
     }
     /**
      * To Login in to the OrangeHRMS
@@ -26,12 +25,27 @@ export class Loginpage {
      * @param Password 
      */
 
-    async logintoOrangeHrms(Username: String, Password: String) {
-        await this.UsernameInput.fill('Username');
-        await this.PasswordInput.fill('Password');
-        await this.Loginbutton.click();
+    async enterUserName(Username: string) {
+        await this.UsernameInput.fill(Username);
+
     }
+    async enterPassword(Password: string) {
+        await this.PasswordInput.fill(Password);
+
+    }
+
+    async ClickOnLoginbutton() {
+        await this.Loginbutton.click()
+    }
+
+
 }
+
+// async logintoOrangeHrms(Username: string, Password: string) {
+//     await this.UsernameInput.fill(Username);
+//     await this.PasswordInput.fill(Password);
+//     await this.Loginbutton.click();
+// }
 
 //     async LoginSucess() {
 //         await expect(this.page).toHaveURL(/dashboard/);
