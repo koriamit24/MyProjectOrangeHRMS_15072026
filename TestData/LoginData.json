@@ -1,9 +1,8 @@
-
-
 {
-"LoginTestData":{
-"USERNAME": "Admin",
-"PASSWORD": "admin123"
-    }
-}
-   
+"LoginTestData":
+     {
+        "USERNAME": "Admin",
+        "PASSWORD": "admin123",
+         "Invalid_USERNAME": "Admin12",
+        "Invalid_PASSWORD": "admin123"
+    }}

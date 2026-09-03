@@ -1,5 +1,5 @@
 import { test as baseTest } from '@playwright/test';
-import { Loginpage } from '../page/loginPage';
+import { Loginpage } from '../page/OrangeHrms_LoginPage';
 import { DashboardPage } from '../page/dashboardpage';
 import { userProfile } from '../page/userProfile';
 

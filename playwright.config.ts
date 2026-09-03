@@ -15,20 +15,19 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 1 : 1,
   reporter: [
-    ['json'],['html',{ open: 'always' }]],
-
+    ['json'], ['html', { open: 'always' }]],
 
   use: {
-   
+
     trace: 'retain-on-failure',
     video: 'on',
     headless: false,
     baseURL:
       process.env.BASE_URL ||
       'https://opensource-demo.orangehrmlive.com',
-      
+
     screenshot: 'on',
-    
+
   },
 
   projects: [
@@ -55,11 +54,11 @@ export default defineConfig({
     },
 
     // 🔹 Mobile Project (FIXED POSITION + SYNTAX)
-//   //   {
-//   //     name: 'Mobile Chrome',
-//   //     use: {
-//   //       ...devices['Pixel 5'],
-//   //     },
-//   //   },
- ],
+    //   //   {
+    //   //     name: 'Mobile Chrome',
+    //   //     use: {
+    //   //       ...devices['Pixel 5'],
+    //   //     },
+    //   //   },
+  ],
 })
